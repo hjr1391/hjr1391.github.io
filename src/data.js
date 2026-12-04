@@ -456,7 +456,7 @@ export const WORKS_ITEMS = [
     demoUrl: 'https://hjr1391.github.io/saltfall/',
     demoLabel: '🎮 HTTPS 直接开打',
     images: [
-      { src: './assets/exp-03-saltfall.png', cap: '3D 俯视角雨夜实机战斗（单文件 1.1 MB HTML）' },
+      { src: './assets/gallery/saltfall-cover.webp', cap: '3D 俯视角雨夜实机战斗（单文件 1.1 MB HTML）' },
       { src: './assets/gallery/saltfall-scene-1.webp', cap: '像素过场分镜 01 · 零号港暴雨序幕' },
       { src: './assets/gallery/saltfall-scene-2.webp', cap: '像素过场分镜 02 · 铁甲唤醒' },
       { src: './assets/gallery/saltfall-scene-3.webp', cap: '像素过场分镜 03 · 潮汐防线' },
@@ -481,7 +481,7 @@ export const WORKS_ITEMS = [
       { src: './assets/gallery/cozyplay-modes-3x4.webp', cap: '三大场景模式：情侣甜蜜 / 亲友派对 / 互动情景剧', contain: true },
       { src: './assets/gallery/cozyplay-games-3x4.webp', cap: '8 款轻量玩法 + 3 部情景剧 + 拍立得战绩海报', contain: true },
       { src: './assets/gallery/cozyplay-poster-3x4.webp', cap: '奶油手帐 × 盲盒潮玩风格海报', contain: true },
-      { src: './assets/exp-02-tinydesk.jpg', cap: '早期原型《深夜发光书桌》3D 双人联机画面' }
+      { src: './assets/gallery/tinydesk-proto.webp', cap: '早期原型《深夜发光书桌》3D 双人联机画面' }
     ]
   },
   {
@@ -557,7 +557,7 @@ export const WORKS_ITEMS = [
     drawerKey: 'led',
     drawerLabel: '📟 遥控 3D 像素屏',
     images: [
-      { src: './assets/exp-06-badges.jpg', cap: '10+ 场行业峰会参会证 × 本地优先逛展整理工具' }
+      { src: './assets/gallery/badges-cover.webp', cap: '10+ 场行业峰会参会证 × 本地优先逛展整理工具' }
     ]
   },
   {

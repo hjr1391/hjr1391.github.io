@@ -516,10 +516,20 @@ function initStaticViews() {
   // Blog lists
   renderPostList('homeBlogList', BLOG_POSTS.slice(0, 4));
   renderPostList('allBlogList', BLOG_POSTS);
+}
 
-  // Works archive with multi-image galleries & GitHub links
+let worksRendered = false;
+function ensureWorksRendered() {
+  if (worksRendered) return;
+  worksRendered = true;
   renderWorksGrid();
   hydrateGitHubStars();
+}
+
+function toThumbSrc(src) {
+  const file = src.split('/').pop() || '';
+  const base = file.replace(/\.[^.]+$/, '');
+  return `./assets/thumbs/${base}.webp`;
 }
 
 // ==================== LIGHTBOX STATE ====================
@@ -604,7 +614,7 @@ function renderWorksGrid() {
     const thumbsHtml = hasMulti
       ? `<div class="card-thumbs">${item.images.map((im, i) => `
           <button type="button" class="card-thumb ${i === 0 ? 'active' : ''}" data-thumb-idx="${i}" aria-label="切换图 ${i + 1}">
-            <img src="${im.src}" alt="${im.cap}" loading="lazy" />
+            <img src="${toThumbSrc(im.src)}" alt="${im.cap}" loading="lazy" />
           </button>
         `).join('')}</div>`
       : '';
@@ -876,7 +886,7 @@ const STATION_DRAWERS = {
     title: '点开即玩的 3 款开源网页游戏 & 小程序',
     render: () => `
       <div class="dr-img-grid">
-        <img src="./assets/exp-03-saltfall.png" alt="盐蚀协议 1.1MB 3D 爽游" style="aspect-ratio:16/10;" />
+        <img src="./assets/gallery/saltfall-cover.webp" alt="盐蚀协议 1.1MB 3D 爽游" style="aspect-ratio:16/10;" />
         <img src="./assets/gallery/cozyplay-cover-16x9.webp" alt="CozyPlay 轻聚会小游戏厅" style="aspect-ratio:16/10;" />
       </div>
       <ul class="dr-list">
@@ -1093,6 +1103,8 @@ function navigate(viewName, slug) {
     history.replaceState(null, '', '#' + viewName);
     if (viewName === 'home' && studioApi) {
       setTimeout(() => studioApi.resize(), 40);
+    } else if (viewName === 'works') {
+      ensureWorksRendered();
     }
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
