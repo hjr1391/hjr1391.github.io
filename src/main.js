@@ -623,7 +623,7 @@ function renderWorksGrid() {
     return `
       <article class="work-card" data-work-id="${item.id}" data-wcat="${item.cats.join(' ')}">
         <div class="card-media ${first.contain ? 'contain' : ''}" data-active-idx="0" title="点击查看大图">
-          <img src="${first.src}" alt="${first.cap}" loading="lazy" />
+          <img src="${first.src}" alt="${first.cap}" />
           <span class="media-zoom-pill">${hasMulti ? `🔍 1 / ${item.images.length}` : '🔍 大图'}</span>
           <span class="media-tag">${first.cap}</span>
         </div>
@@ -1231,9 +1231,14 @@ window.addEventListener('DOMContentLoaded', () => {
   else if (qMood === 'rain') applyMood(2);
   else applyMood(0);
 
-  const initHash = location.hash.replace(/^#/, '');
-  if (initHash.startsWith('post/')) openPost(initHash.slice(5));
-  else if (['home', 'career', 'blog', 'works'].includes(initHash)) navigate(initHash);
+  const syncFromHash = () => {
+    const h = location.hash.replace(/^#/, '');
+    if (h.startsWith('post/')) openPost(h.slice(5));
+    else if (['home', 'career', 'blog', 'works'].includes(h)) navigate(h);
+    else if (!h) navigate('home');
+  };
+  syncFromHash();
+  window.addEventListener('hashchange', syncFromHash);
 
   const qDrawer = params.get('drawer');
   if (qDrawer && STATION_DRAWERS[qDrawer]) {
