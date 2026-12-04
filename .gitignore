@@ -1,0 +1,9 @@
+node_modules/
+_site/
+.DS_Store
+.env
+.env.*
+*.log
+# Keep local-only server/mirror helper scripts out of public GitHub repo
+deploy.sh
+server.mjs

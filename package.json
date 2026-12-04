@@ -1,0 +1,17 @@
+{
+  "name": "hjr1391-github-io",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "黄景然（Gary）个人主页 · 3D 微缩造物书房、主业档案、博客手记与开源作品墙",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=assets/bundle.js",
+    "dev": "esbuild src/main.js --bundle --format=iife --outfile=assets/bundle.js --watch"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
